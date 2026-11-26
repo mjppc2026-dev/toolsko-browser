@@ -55,7 +55,7 @@ check('CI workflow: manual start only, read-only token, no secrets, artifact onl
   assert.ok(!/\bpush:|pull_request|schedule:/.test(y), 'no automatic triggers');
   assert.match(y, /permissions:\n {2}contents: read/);
   assert.ok(!/secrets\.|APPLE_|notary|gh release|softprops/i.test(y.replace(/^#.*$/gm, '')), 'no secrets / publishing');
-  assert.match(y, /runs-on: macos-14/);
+  assert.match(y, /runs-on: macos-(latest|1[5-9]|2[0-9])[^0-9]/);
   assert.match(y, /bash scripts\/mac-ci\.sh/);
 });
 

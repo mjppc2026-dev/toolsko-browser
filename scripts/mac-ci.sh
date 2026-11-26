@@ -1,5 +1,5 @@
 #!/bin/bash
-# Runs on a macOS CI machine (GitHub Actions macos-14 / Apple silicon). Not for Windows.
+# Runs on a macOS CI machine (GitHub Actions macos-latest / Apple silicon). Not for Windows.
 # 1. Builds ToolsKo Browser.app for Apple silicon (arm64) and Intel (x64) with electron-builder (no Apple account).
 # 2. Ad-hoc signs each app (no Developer ID: users must use "Open Anyway" once; see toolsko.com/browser).
 # 3. Smoke tests: codesign verify, --self-check (filters integrity, engine versions), real window launch + screenshot,
