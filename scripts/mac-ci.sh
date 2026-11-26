@@ -19,7 +19,9 @@ npm ci
 node test/mac-config.cjs
 npx electron-builder --mac dir --arm64 --x64 --publish never
 
-add host "$(node -e "const os=require('os');console.log(JSON.stringify({macos:require('child_process').execSync('sw_vers -productVersion').toString().trim(),arch:os.arch(),cpu:os.cpus()[0].model}))")"
+# JS goes in single quotes and values in argv: macOS bash 3.2 brace-expands {a,b} inside "$(... "...")" nesting.
+HOST=$(node -e 'const os=require("os");console.log(JSON.stringify({macos:require("child_process").execSync("sw_vers -productVersion").toString().trim(),arch:os.arch(),cpu:os.cpus()[0].model}))')
+add host "$HOST"
 
 for ARCH in arm64 x64; do
   DIR=dist/mac-arm64; [ "$ARCH" = x64 ] && DIR=dist/mac
@@ -66,7 +68,8 @@ for ARCH in arm64 x64; do
   GK=$(spctl --assess --type execute -vv "$Q/ToolsKo Browser.app" 2>&1 | tr '\n' ' ' || true)
   xattr -cr "$Q/ToolsKo Browser.app"; AFTERX=$(xattr "$Q/ToolsKo Browser.app" | wc -l | tr -d ' ')
 
-  add "$ARCH" "$(node -e "console.log(JSON.stringify({app:'$NAME',binaryArchs:process.argv[1],minimumMacOS:process.argv[2],signature:process.argv[3],selfCheck:JSON.parse(process.argv[4]),launch:{stayedRunning:$ALIVE,windows:process.argv[5],quitCleanly:$QUIT_OK,tempFoldersLeft:+process.argv[6]},gatekeeperQuarantined:process.argv[7].trim(),xattrsAfterClear:+process.argv[8]}))" "$BINARCH" "$MINOS" "$SIGN" "$SELF" "$WINDOWS" "$LEFT" "$GK" "$AFTERX")"
+  ENTRY=$(node -e 'const a=process.argv;console.log(JSON.stringify({app:a[1],binaryArchs:a[2],minimumMacOS:a[3],signature:a[4],selfCheck:JSON.parse(a[5]),launch:{stayedRunning:a[6]==="true",windows:a[7],quitCleanly:a[8]==="true",tempFoldersLeft:+a[9]},gatekeeperQuarantined:a[10].trim(),xattrsAfterClear:+a[11]}))' "$NAME" "$BINARCH" "$MINOS" "$SIGN" "$SELF" "$ALIVE" "$WINDOWS" "$QUIT_OK" "$LEFT" "$GK" "$AFTERX")
+  add "$ARCH" "$ENTRY"
 done
 
 ( cd "$OUT" && shasum -a 256 *.dmg *.zip > SHA256SUMS.txt && cat SHA256SUMS.txt )
