@@ -32,6 +32,11 @@ for ARCH in arm64 x64; do
 
   # Ad-hoc signature, inside-out (frameworks/helpers first), so Apple silicon will run it.
   find "$APP/Contents/Frameworks" -depth \( -name "*.dylib" -o -name "*.so" -o -name "*.node" \) -exec codesign --force --sign - {} \; 2>/dev/null || true
+  # Loose executables inside frameworks (chrome_crashpad_handler, app_shim_loader, Squirrel ShipIt). The Intel (x64) Electron
+  # download ships them unsigned, and signing a framework bundle does not sign them.
+  find "$APP/Contents/Frameworks" -type f -perm -u+x ! -path "*/_CodeSignature/*" -print0 | while IFS= read -r -d '' F; do
+    if file -b "$F" | grep -q 'Mach-O'; then codesign --force --sign - "$F"; fi
+  done
   find "$APP/Contents/Frameworks" -depth -name "*.framework" -exec codesign --force --sign - {} \;
   find "$APP/Contents/Frameworks" -depth -name "*.app" -exec codesign --force --sign - {} \;
   codesign --force --sign - "$APP"
