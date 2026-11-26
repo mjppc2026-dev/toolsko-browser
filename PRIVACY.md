@@ -1,0 +1,33 @@
+# ToolsKo Browser privacy scope — development beta
+
+## Android beta (active implementation)
+
+Android uses Mozilla GeckoView 160.0.20261116130455, not Electron. Every website session has usePrivateMode/useTrackingProtection enabled. Gecko strict tracking protection and first-party-only cookie settings are configured before browsing. Locally bundled filters are SHA-256 checked and must report ready with private extension access enabled before websites can open. Since 0.3.0 the bundled rules also run inside pages: element-hiding CSS and uBlock Origin scriptlets (for example the ones that remove YouTube ad breaks from the player data). These scripts are part of the app, read nothing back to ToolsKo and send nothing anywhere; the only data they produce is a local count of removed video ads for the Protections panel. No acceptable-ads list. Filter exceptions last only for the current session.
+
+The application stores no history list, account, analytics events or crash uploads. GPC/DNT are enabled. App-set preferences disable telemetry, studies, speculative prefetch and disk web caching. Gecko retains an internal runtime profile for engine/extension configuration and may request Mozilla security/blocklist updates; private browsing does not guarantee that the operating system leaves no forensic artifacts.
+
+HTTPS-only navigation rejects file, arbitrary external-app and credential-bearing URLs. Site permissions are denied. Screenshots are protected by default with FLAG_SECURE; the user may opt in for the current session. App backup is disabled. The app does not start a local control server or expose a JavaScript-to-native bridge to websites.
+
+Erase closes all private tabs and calls Gecko's ALL site-data clearing before starting a fresh private tab. Downloads use Android's system file picker, require a user-selected save destination, and are not automatically executed or erased. Temporary runtime files, OS logs, keyboards, swap, saved downloads and crash artifacts are outside erasure. This is not a VPN, Tor, anonymity guarantee or independently audited browser. A visited site still sees its own requests and has its own privacy policy.
+
+Updates are manual; users must obtain newer APKs to receive browser and filter updates. Source, exact engine version, original licenses, list provenance and download verification are available at https://toolsko.com/browser. Actual Android emulator tests and their limits are recorded in PROJECT-STATE.md and evidence/android-tests.log. Physical-phone and older-Android testing is pending.
+
+## Windows (Microsoft Store package, in certification)
+
+This is a Chromium/Electron browser implementation, not a Firefox/Gecko fork, DuckDuckGo product, VPN, Tor client or independently audited anonymity browser.
+
+Intended controls: ephemeral in-memory website sessions, cache disabled, no app history file/telemetry/crash uploads, local start page without background requests, bundled network filters, HTTPS-only navigation, deny-by-default site permissions, cross-site Cookie/Set-Cookie header removal, DNT/GPC request headers, disabled non-proxied WebRTC UDP, no remote Node integration, a sandboxed page preload (0.3.0+) that only applies the bundled element-hiding and scriptlet rules and exposes nothing to pages, and explicit session erasure. Filters do not block every advertisement, video ad, tracker or fingerprinting method; YouTube changes its ad delivery often and some video ads can get through until the next update. There is no built-in malware/reputation service.
+
+The search provider and visited websites receive requests you initiate and can see your IP address and other browser signals. Your ISP/network operator can observe connections. Cross-site header filtering is not a universal ban on all tracking or all web storage. Saved downloads, clipboard contents, Windows records, memory/swap and crash recovery are outside session erasure. Temporary Chromium runtime files are created under a fresh OS temporary directory and cleanup is attempted on normal exit; crashes and file locks can leave temporary runtime artifacts.
+
+No background update checker is implemented in the app. Installs and updates come only through the Microsoft Store, which signs the MSIX package during certification; browser security depends on publishing engine (Electron/Chromium) and filter updates there, at least within two Chromium major versions as Store policy 10.2.1 requires. Do not market it as “fully private,” anonymous or equivalent to a mature independently maintained browser.
+
+24 November 2026: Windows Smart App Control blocked Electron 45.4.1 execution with Code Integrity event 3077. Runtime behavior and a signed/distributable Windows installer are NOT yet verified on this PC. No Windows security setting was disabled or bypassed. Pure policy, filter and UI-only tests do not replace runtime tests. No homepage download should be published as a working release until the platform/runtime blocker is resolved and real tests pass.
+
+24 November 2026 (later): Store route chosen. MSIX MarkJhon.ToolsKoBrowser (Store ID 9MXPBD8PN0ZN) built with the Microsoft SDK makeappx/makepri only, unsigned, never installed or run on this PC. Package contents checked with plain Node (test/windows-package.cjs, 9/9). Real Windows runtime testing happens after Microsoft certifies and signs it; until then do not claim Windows runtime verified.
+
+## macOS (direct download, in testing since 2026-11-26)
+
+The Mac edition is the same Electron/Chromium program as the Windows edition (`src/`), built for Apple silicon (arm64) and Intel (x64) on a GitHub Actions macOS machine by `scripts/mac-ci.sh`. The same privacy controls and limits as the Windows section above apply: in-memory session, bundled SHA-256-checked filters (never downloaded at runtime), no history file, account, telemetry or crash uploads, denied site permissions, Erase session. On macOS the app menu only adds the system Edit commands and Quit.
+
+It is **ad-hoc signed, not signed with an Apple Developer ID and not notarized by Apple**, so macOS asks the user to approve it once (System Settings → Privacy & Security → Open Anyway). Users can verify the download with the SHA-256 published on toolsko.com/browser. Updates are manual (download the newer version). Temporary Chromium runtime files go to a fresh folder under the macOS temporary directory and are removed on a normal quit; crashes can leave them behind. Until a real Mac has been tested by hand, only the CI checks (self-check, launch, quit) are verified. There is no iPhone/iPad edition: Apple requires App Store distribution with WebKit (see apple/PLAN-IOS-MAC.md).

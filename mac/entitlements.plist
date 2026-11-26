@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Only what Electron/Chromium needs to run its JavaScript engine. Used for the ad-hoc signature now and for a
+       Developer ID signature later. No camera, microphone, location, files or network-server entitlements. -->
+  <key>com.apple.security.cs.allow-jit</key><true/>
+</dict>
+</plist>

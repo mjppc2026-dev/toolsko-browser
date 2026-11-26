@@ -1,0 +1,9 @@
+{
+  "builtAt": "2026-11-25T13:43:25.363Z",
+  "purpose": "Labels blocked requests as Tracker (EasyPrivacy) or Ad (EasyList) in the protection report. Not used for blocking.",
+  "source": {
+    "file": "easyprivacy.txt",
+    "sha256": "5f8bd1f9a13945b1bdad721193018da4f6fe7616e49c20b3e4571767de784c70"
+  },
+  "sha256": "e3285fb6bb13a5679f0abdf2acd0647d50d48ccddec5772ecf08ce57c68dc101"
+}

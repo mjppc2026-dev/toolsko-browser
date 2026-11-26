@@ -1,0 +1,78 @@
+{
+  "name": "toolsko-browser",
+  "productName": "ToolsKo Browser",
+  "version": "0.3.0",
+  "description": "A private-by-default browser with local ad and tracker blocking (Windows, macOS, Android).",
+  "main": "src/main.cjs",
+  "author": "ToolsKo",
+  "license": "MPL-2.0",
+  "scripts": {
+    "start": "electron .",
+    "filters": "node scripts/build-filters.cjs",
+    "test": "node test/policy.cjs",
+    "package": "electron-builder --win nsis --x64 --publish never",
+    "package:mac": "electron-builder --mac dir --arm64 --x64 --publish never",
+    "test:mac-config": "node test/mac-config.cjs"
+  },
+  "dependencies": {
+    "@ghostery/adblocker-electron": "2.20.3"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0",
+    "esbuild-wasm": "0.28.2"
+  },
+  "build": {
+    "appId": "com.toolsko.browser",
+    "productName": "ToolsKo Browser",
+    "artifactName": "ToolsKo-Browser-${version}-Windows-x64-Setup.${ext}",
+    "asar": true,
+    "files": [
+      "src/**",
+      "assets/**",
+      "package.json",
+      "PRIVACY.md",
+      "LICENSE",
+      "THIRD-PARTY-NOTICES.md"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": false,
+      "deleteAppDataOnUninstall": true
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "mac/icon-1024.png",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "darkModeSupport": true,
+      "entitlements": "mac/entitlements.plist",
+      "entitlementsInherit": "mac/entitlements.plist",
+      "extendInfo": {
+        "NSHumanReadableCopyright": "ToolsKo.com — Instant Results. Privacy First.",
+        "LSApplicationCategoryType": "public.app-category.productivity"
+      }
+    }
+  }
+}

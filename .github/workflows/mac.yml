@@ -1,0 +1,27 @@
+# Builds and smoke-tests ToolsKo Browser for macOS on GitHub's free macOS runner. Runs only when started by hand
+# (Actions tab > "macOS build" > Run workflow). Nothing is published: the DMG/ZIP files are kept as a downloadable
+# workflow artifact for 14 days. No Apple account, signing secret or other secret is used.
+name: macOS build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-14
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Rosetta 2 (to run the Intel build too)
+        run: softwareupdate --install-rosetta --agree-to-license || true
+      - name: Build, ad-hoc sign, smoke test, package
+        run: bash scripts/mac-ci.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: toolsko-browser-macos
+          path: dist/mac-release/
+          retention-days: 14

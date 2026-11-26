@@ -1,0 +1,200 @@
+{
+  "exportedAt": "2026-11-26T10:39:42.165Z",
+  "files": [
+    {
+      "file": "package.json",
+      "bytes": 2189,
+      "sha256": "912e26eba22cf268ee5ba8932faabe90cb743a116100233542ae182db1ca47d1"
+    },
+    {
+      "file": "package-lock.json",
+      "bytes": 133040,
+      "sha256": "851b864c7bd2a54a4262aa6333146fdd18e681c0e441f87f7b853e5158301464"
+    },
+    {
+      "file": "LICENSE",
+      "bytes": 16789,
+      "sha256": "9a5743e68333a1959b266bee6905ee8ef1250f799c01a5f1bd98211e00cddd3a"
+    },
+    {
+      "file": "PRIVACY.md",
+      "bytes": 6663,
+      "sha256": "d29b039ea8f79d24774820c264e719854a2d766e36da2e30853cfa47bf13333e"
+    },
+    {
+      "file": "THIRD-PARTY-NOTICES.md",
+      "bytes": 5011,
+      "sha256": "57a846c4fb535ccdb551bcc4b6083bf3f0fdf6fed393377198950c24e9a1653f"
+    },
+    {
+      "file": ".gitattributes",
+      "bytes": 413,
+      "sha256": "6236afa2e32bec73d8474e3badd2179a2f64bafa50a3c17bf7625bd48619ab4b"
+    },
+    {
+      "file": "scripts/mac-ci.sh",
+      "bytes": 5277,
+      "sha256": "57ce0e01786f6d5147c5af251467e0246d962618c90741afa6e0ac8331072502"
+    },
+    {
+      "file": "scripts/make-mac-icon.py",
+      "bytes": 1371,
+      "sha256": "2e36f7d15bbd96678eaeeaf2058a454ec567ca2ee1c202394f451d97c8518cc8"
+    },
+    {
+      "file": "scripts/build-filters.cjs",
+      "bytes": 9721,
+      "sha256": "408e041fea282ed8e68cacac1896c4813d502794f3e3034c1223ee66d3c72872"
+    },
+    {
+      "file": "scripts/build-classifier.cjs",
+      "bytes": 1785,
+      "sha256": "7bf7637435a187ac97d619f52ab616b95dbe821e2cc6454afc3d717d66625182"
+    },
+    {
+      "file": "scripts/export-mac-ci.cjs",
+      "bytes": 4196,
+      "sha256": "2b400e61b83dfa9345f5e58867a7a5307dd5c1cd87d52f5e7aeb96d2393f882e"
+    },
+    {
+      "file": "test/mac-config.cjs",
+      "bytes": 5005,
+      "sha256": "a150ec096f210509b8054851caf6b97b9c07b648c688388e665193f690d22caf"
+    },
+    {
+      "file": ".github/workflows/mac.yml",
+      "bytes": 966,
+      "sha256": "e875ae6cfb48ee63566d8b12198811320514e4117a5683abd3fcbf595ceae625"
+    },
+    {
+      "file": "src/content-preload.cjs",
+      "bytes": 2687,
+      "sha256": "fc1531433f2092deea6e34cc3b492f3e2136e107ab7435f73042262685b851fc"
+    },
+    {
+      "file": "src/main.cjs",
+      "bytes": 24216,
+      "sha256": "29183a6ecc4fcb54a76ce53d74441c8abd02282467c60182cf3421e1b4ea7860"
+    },
+    {
+      "file": "src/policy.cjs",
+      "bytes": 1961,
+      "sha256": "a295d7fc248ef2e206197da2c3536a46c17cd4b73342ef9f112601cda6600fb3"
+    },
+    {
+      "file": "src/preload.cjs",
+      "bytes": 514,
+      "sha256": "0f1a37d6702181c03868a2883c3967da060bfd4620525173300473bc773c949f"
+    },
+    {
+      "file": "src/ui/chrome.css",
+      "bytes": 14227,
+      "sha256": "987375fb36cf34a3b510e1bb8c6eb2714da947b551d6a487b2d0e9d501f250cf"
+    },
+    {
+      "file": "src/ui/chrome.html",
+      "bytes": 10858,
+      "sha256": "1c44e8b568aeff2b1e1828436e5ddcd5441b81f072b908b6ff6edc320c859eca"
+    },
+    {
+      "file": "src/ui/chrome.js",
+      "bytes": 13226,
+      "sha256": "a8ebf7213d005e8aa061e1e8cf68f6e716dca357b02938b81a65cae475e145d5"
+    },
+    {
+      "file": "src/ui/start.css",
+      "bytes": 3972,
+      "sha256": "aec1beb4a47d8db75db5690f9358019326ef9c502063ed4e5479f167de3f1926"
+    },
+    {
+      "file": "src/ui/start.html",
+      "bytes": 2965,
+      "sha256": "bcc5d6b84fc72013497d193d7f3d51af885e2dc4e8416cc4f070dc89a9cccd65"
+    },
+    {
+      "file": "src/ui/start.js",
+      "bytes": 102,
+      "sha256": "e02af49f435fff423805824b66bbf6ead86e660a26c731908e166637432e2d2e"
+    },
+    {
+      "file": "src/video-ads.cjs",
+      "bytes": 4205,
+      "sha256": "e65061d19af9a85c3c30458cccb3a48e49435de3b7c9b23e01f31ef8fb373e01"
+    },
+    {
+      "file": "assets/blocker.bin",
+      "bytes": 4665401,
+      "sha256": "2b7fb0576bc7af66145d428df63924ab05b4b5cd5326b2862995a4a5c34e63ef"
+    },
+    {
+      "file": "assets/classifier.bin",
+      "bytes": 1688601,
+      "sha256": "e3285fb6bb13a5679f0abdf2acd0647d50d48ccddec5772ecf08ce57c68dc101"
+    },
+    {
+      "file": "assets/classifier.json",
+      "bytes": 385,
+      "sha256": "665541c363865d75492d1605f6d4ec417afd261adc7fc877ddf1310cde4f960c"
+    },
+    {
+      "file": "assets/filters.json",
+      "bytes": 2331,
+      "sha256": "fa4c8559317102e2f0d74e5bbe7301da92c479e0bcd391e59970f02018dc4f37"
+    },
+    {
+      "file": "assets/icon-256.png",
+      "bytes": 8515,
+      "sha256": "dee549cf0e908dda3ea0acf82d36d32590f127ae8aa51312a52b81f0a6e2b027"
+    },
+    {
+      "file": "assets/lists/easylist.txt",
+      "bytes": 2069940,
+      "sha256": "13f8c949e4ad3d858158a0aae28b4ced2be31f72c5f2e1a779624c186031b159"
+    },
+    {
+      "file": "assets/lists/easyprivacy.txt",
+      "bytes": 1522119,
+      "sha256": "5f8bd1f9a13945b1bdad721193018da4f6fe7616e49c20b3e4571767de784c70"
+    },
+    {
+      "file": "assets/lists/GPL-3.0.txt",
+      "bytes": 35126,
+      "sha256": "e73d33841f942fa73aa5a63d4a6399cc39a29564db1dbca0915485842fcb236d"
+    },
+    {
+      "file": "assets/lists/ublock-filters.txt",
+      "bytes": 469806,
+      "sha256": "ec0d79b8a79cbd2310a7ba73bf5be253432e5303e3497a3dd7da91415b0cb8a1"
+    },
+    {
+      "file": "assets/lists/ublock-quick-fixes.txt",
+      "bytes": 79186,
+      "sha256": "88234cb70281b93dccd5eb03840df56a183bec730e0e73e3678549b2d492e555"
+    },
+    {
+      "file": "assets/lists/ublock-resources.json",
+      "bytes": 183850,
+      "sha256": "5ce0ce483f0e5514308ccb0240960a9dd7bfeab417debeef96960dce2c95f690"
+    },
+    {
+      "file": "assets/lists/ublock-unbreak.txt",
+      "bytes": 281914,
+      "sha256": "287ff246579f13c24c3d73f45a8a23f0ad7edc92771e2ae63fa126afe07a239e"
+    },
+    {
+      "file": "mac/entitlements.plist",
+      "bytes": 467,
+      "sha256": "f60c5f9ed513144fa9c19a60b907522784abd0ca5b660a10f6f7c6a37ad9e8df"
+    },
+    {
+      "file": "mac/icon-1024.png",
+      "bytes": 37701,
+      "sha256": "cd738c5a5f9aa66952592d29ffbd10e6a8489941397826363f995da4c600c244"
+    },
+    {
+      "file": "mac/OWNER-STEPS.md",
+      "bytes": 2552,
+      "sha256": "6fc10693b84e7d6a4e4cb6c2d62bf1c50a3b78f04866d4c078b0274e72e875f8"
+    }
+  ]
+}

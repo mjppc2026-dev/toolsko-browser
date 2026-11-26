@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.bin binary
+assets/easylist.txt -text -whitespace
+assets/easyprivacy.txt -text -whitespace
+android/app/src/main/assets/blocker/easylist.txt -text -whitespace
+android/app/src/main/assets/blocker/easyprivacy.txt -text -whitespace
+assets/lists/* -text -whitespace
+android/app/src/main/assets/blocker/lists/* -text -whitespace
+android/app/src/main/assets/blocker/video-main-*.js -text -whitespace

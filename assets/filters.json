@@ -1,0 +1,59 @@
+{
+  "builtAt": "2026-11-25T13:43:13.974Z",
+  "engine": "Ghostery 2.20.3",
+  "edition": "windows",
+  "env": {
+    "env_chromium": true,
+    "cap_html_filtering": false,
+    "cap_user_stylesheet": true
+  },
+  "networkFiltering": true,
+  "cosmeticFiltering": true,
+  "scriptlets": true,
+  "sources": [
+    {
+      "file": "easylist.txt",
+      "url": "https://easylist.to/easylist/easylist.txt",
+      "license": "GPL-3.0-or-later / CC BY-SA 3.0 (EasyList)",
+      "lastModified": "25 Nov 2026 13:23 UTC",
+      "sha256": "13f8c949e4ad3d858158a0aae28b4ced2be31f72c5f2e1a779624c186031b159"
+    },
+    {
+      "file": "easyprivacy.txt",
+      "url": "https://easylist.to/easylist/easyprivacy.txt",
+      "license": "GPL-3.0-or-later / CC BY-SA 3.0 (EasyList)",
+      "lastModified": "25 Nov 2026 13:28 UTC",
+      "sha256": "5f8bd1f9a13945b1bdad721193018da4f6fe7616e49c20b3e4571767de784c70"
+    },
+    {
+      "file": "ublock-filters.txt",
+      "url": "https://ublockorigin.github.io/uAssets/filters/filters.txt",
+      "license": "GPL-3.0 (uBlock Origin uAssets)",
+      "lastModified": "Mon, 23 Nov 2026 09:52:32 +0000",
+      "sha256": "ec0d79b8a79cbd2310a7ba73bf5be253432e5303e3497a3dd7da91415b0cb8a1"
+    },
+    {
+      "file": "ublock-quick-fixes.txt",
+      "url": "https://ublockorigin.github.io/uAssets/filters/quick-fixes.txt",
+      "license": "GPL-3.0 (uBlock Origin uAssets)",
+      "lastModified": "Tue, 24 Nov 2026 17:30:45 +0000",
+      "sha256": "88234cb70281b93dccd5eb03840df56a183bec730e0e73e3678549b2d492e555"
+    },
+    {
+      "file": "ublock-unbreak.txt",
+      "url": "https://ublockorigin.github.io/uAssets/filters/unbreak.txt",
+      "license": "GPL-3.0 (uBlock Origin uAssets)",
+      "lastModified": "Sat, 21 Nov 2026 14:22:06 +0000",
+      "sha256": "287ff246579f13c24c3d73f45a8a23f0ad7edc92771e2ae63fa126afe07a239e"
+    },
+    {
+      "file": "ublock-resources.json",
+      "url": "https://raw.githubusercontent.com/ghostery/adblocker/master/packages/adblocker/assets/ublock-origin/resources.json",
+      "license": "GPL-3.0 (uBlock Origin scriptlets, packaged by Ghostery)",
+      "lastModified": null,
+      "sha256": "5ce0ce483f0e5514308ccb0240960a9dd7bfeab417debeef96960dce2c95f690"
+    }
+  ],
+  "sha256": "2b7fb0576bc7af66145d428df63924ab05b4b5cd5326b2862995a4a5c34e63ef",
+  "youtubeScriptlets": 35
+}
