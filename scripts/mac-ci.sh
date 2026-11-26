@@ -39,12 +39,17 @@ for ARCH in arm64 x64; do
   # Loose executables inside frameworks (chrome_crashpad_handler, app_shim_loader, Squirrel ShipIt). The Intel (x64) Electron
   # download ships them unsigned, and signing a framework bundle does not sign them.
   find "$APP/Contents/Frameworks" -type f -perm -u+x ! -path "*/_CodeSignature/*" -print0 | while IFS= read -r -d '' F; do
-    if file -b "$F" | grep -q 'Mach-O'; then codesign --force --sign - "$F"; fi
+    if file -b "$F" | grep -q 'Mach-O'; then
+      # Not fatal here: the bundle signing + strict verify below decide. Report what failed so the run page shows it.
+      if ! MSG=$(codesign --force --sign - "$F" 2>&1); then echo "::warning::$ARCH codesign ${F#"$APP"/}: $(echo "$MSG" | tr '\n' ' ')"; fi
+    fi
   done
   find "$APP/Contents/Frameworks" -depth -name "*.framework" -exec codesign --force --sign - {} \;
   find "$APP/Contents/Frameworks" -depth -name "*.app" -exec codesign --force --sign - {} \;
   codesign --force --sign - "$APP"
-  codesign --verify --deep --strict --verbose=1 "$APP"
+  if ! VMSG=$(codesign --verify --deep --strict --verbose=1 "$APP" 2>&1); then
+    echo "::error::$ARCH codesign verify: $(echo "$VMSG" | tail -6 | tr '\n' ' ')"; exit 1
+  fi
   SIGN=$(codesign -dv "$APP" 2>&1 | grep -E '^(Signature|Identifier|Format)=' | tr '\n' ';')
   MINOS=$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$APP/Contents/Info.plist" 2>/dev/null || echo unknown)
   BINARCH=$(lipo -archs "$EXE")
