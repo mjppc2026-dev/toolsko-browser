@@ -5,7 +5,7 @@
 # 3. Smoke tests: codesign verify, --self-check (filters integrity, engine versions), real window launch + screenshot,
 #    Gatekeeper assessment of a quarantined copy (expected: rejected, because the app is not notarized).
 # 4. Packs a .dmg and a .zip per architecture and writes SHA-256 sums + a JSON report to dist/mac-release/.
-set -euo pipefail
+set -Eeuo pipefail
 cd "$(dirname "$0")/.."
 VERSION=$(node -p "require('./package.json').version")
 OUT=dist/mac-release
@@ -13,6 +13,9 @@ rm -rf "$OUT" && mkdir -p "$OUT/screens"
 REPORT="$OUT/mac-ci-report.json"
 echo '{}' > "$REPORT"
 limit() { perl -e 'alarm shift; exec @ARGV' "$@"; }   # run a command with a time limit (macOS has no timeout(1))
+# Any failure shows up as a GitHub annotation on the run page, even when the step log is too long to display.
+STEP=setup
+trap 'echo "::error::mac-ci.sh failed in step [$STEP] at line $LINENO: $BASH_COMMAND"' ERR
 add() { node -e "const f='$REPORT';const r=require('fs');const j=JSON.parse(r.readFileSync(f));j[process.argv[1]]=JSON.parse(process.argv[2]);r.writeFileSync(f,JSON.stringify(j,null,2));" "$1" "$2"; }
 
 npm ci
@@ -31,6 +34,7 @@ for ARCH in arm64 x64; do
   RUN=""; [ "$ARCH" = x64 ] && RUN="arch -x86_64"   # Intel build runs under Rosetta 2 on the Apple-silicon runner
 
   # Ad-hoc signature, inside-out (frameworks/helpers first), so Apple silicon will run it.
+  STEP="$ARCH: ad-hoc sign"; echo "== $STEP"
   find "$APP/Contents/Frameworks" -depth \( -name "*.dylib" -o -name "*.so" -o -name "*.node" \) -exec codesign --force --sign - {} \; 2>/dev/null || true
   # Loose executables inside frameworks (chrome_crashpad_handler, app_shim_loader, Squirrel ShipIt). The Intel (x64) Electron
   # download ships them unsigned, and signing a framework bundle does not sign them.
@@ -40,16 +44,21 @@ for ARCH in arm64 x64; do
   find "$APP/Contents/Frameworks" -depth -name "*.framework" -exec codesign --force --sign - {} \;
   find "$APP/Contents/Frameworks" -depth -name "*.app" -exec codesign --force --sign - {} \;
   codesign --force --sign - "$APP"
-  codesign --verify --deep --strict --verbose=2 "$APP"
+  codesign --verify --deep --strict --verbose=1 "$APP"
   SIGN=$(codesign -dv "$APP" 2>&1 | grep -E '^(Signature|Identifier|Format)=' | tr '\n' ';')
   MINOS=$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$APP/Contents/Info.plist" 2>/dev/null || echo unknown)
   BINARCH=$(lipo -archs "$EXE")
 
   # Self-check: filters sha256 verified, engine versions, non-persistent session.
-  SELF=$($RUN "$EXE" --self-check 2>/dev/null | grep '^{' | tail -1)
-  echo "$SELF" | node -e "const j=JSON.parse(require('fs').readFileSync(0));if(!j.filterIntegrity||j.sessionPersistent||!j.packaged||j.youtubeScriptlets<5)process.exit(1)"
+  STEP="$ARCH: self-check"; echo "== $STEP"
+  $RUN "$EXE" --self-check >"$OUT/selfcheck-$ARCH.log" 2>&1 || true
+  SELF=$( (grep '^{' "$OUT/selfcheck-$ARCH.log" || true) | tail -1)
+  if ! echo "$SELF" | node -e "const j=JSON.parse(require('fs').readFileSync(0));if(!j.filterIntegrity||j.sessionPersistent||!j.packaged||j.youtubeScriptlets<5)process.exit(1)"; then
+    echo "::error::$ARCH self-check failed. Output:"; tail -40 "$OUT/selfcheck-$ARCH.log"; exit 1
+  fi
 
   # Real launch: window opens, process stays up for 25 s, screenshot, then quit via an Apple Event (falls back to SIGTERM).
+  STEP="$ARCH: launch test"; echo "== $STEP"
   $RUN "$EXE" >"$OUT/launch-$ARCH.log" 2>&1 & PID=$!
   sleep 25
   ALIVE=false; kill -0 $PID 2>/dev/null && ALIVE=true
@@ -59,15 +68,20 @@ for ARCH in arm64 x64; do
   for i in $(seq 1 15); do kill -0 $PID 2>/dev/null || break; sleep 1; done
   QUIT_OK=true; if kill -0 $PID 2>/dev/null; then QUIT_OK=false; kill $PID || true; fi
   LEFT=$( (ls -d "${TMPDIR:-/tmp}"/toolsko-browser-* 2>/dev/null || true) | wc -l | tr -d ' ')
-  $ALIVE || { echo "app exited during launch test"; cat "$OUT/launch-$ARCH.log"; exit 1; }
+  $ALIVE || { echo "::error::$ARCH app exited during launch test"; tail -60 "$OUT/launch-$ARCH.log"; exit 1; }
+  STEP="$ARCH: package"; echo "== $STEP"
 
   # Package: drag-to-Applications DMG + zip (ditto keeps the signature and symlinks).
   NAME="ToolsKo-Browser-$VERSION-macOS-$ARCH"
   STAGE=$(mktemp -d); cp -R "$APP" "$STAGE/"; ln -s /Applications "$STAGE/Applications"
-  hdiutil create -volname "ToolsKo Browser" -srcfolder "$STAGE" -ov -format UDZO "$OUT/$NAME.dmg" >/dev/null
+  for T in 1 2 3; do   # hdiutil sometimes reports "Resource busy" on CI machines; retry
+    if hdiutil create -volname "ToolsKo Browser" -srcfolder "$STAGE" -ov -format UDZO "$OUT/$NAME.dmg" >/dev/null; then break; fi
+    [ "$T" = 3 ] && { echo "::error::$ARCH hdiutil failed 3 times"; exit 1; }; sleep 10
+  done
   ditto -c -k --sequesterRsrc --keepParent "$APP" "$OUT/$NAME.zip"
 
   # What a downloaded copy looks like to Gatekeeper (quarantined): expected "rejected" until a Developer ID + notarization.
+  STEP="$ARCH: Gatekeeper check"; echo "== $STEP"
   Q=$(mktemp -d); ditto -x -k "$OUT/$NAME.zip" "$Q"
   xattr -w com.apple.quarantine "0081;$(printf %x $(date +%s));Safari;" "$Q/ToolsKo Browser.app"
   GK=$(spctl --assess --type execute -vv "$Q/ToolsKo Browser.app" 2>&1 | tr '\n' ' ' || true)
